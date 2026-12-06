@@ -1,0 +1,477 @@
+/* ==========================================================================
+   Odontologia Dra. Iza Rodriguez — Camada Interativa Leve & Mobile-First
+   Paleta fiel à logo oficial e aos tons reais da clínica:
+   - Petróleo Esmeralda: #0E5350 / #0A3F3D
+   - Sálvia Acolhedor: #EEF5F3 / #D7E5E1
+   - Dourado Champanhe: #C4A061 / #A68244
+   - Off-White Quente: #FAF9F6 / #FFFFFF
+   - Texto Escuro: #182423 / #4A5B59
+   ========================================================================== */
+
+:root {
+  --color-bg: #ffffff;
+  --color-warm: #faf9f6;
+  --color-sage: #eef5f3;
+  --color-sage-border: #d7e5e1;
+  --color-primary: #0e5350;
+  --color-primary-dark: #0a3f3d;
+  --color-gold: #c4a061;
+  --color-gold-dark: #a68244;
+  --color-gold-soft: #f9f3e7;
+  --color-ink: #182423;
+  --color-muted: #4a5b59;
+  --shadow-soft: 0 8px 24px -12px rgba(14, 83, 80, 0.11), 0 2px 8px -4px rgba(24, 36, 35, 0.05);
+  --shadow-elevated: 0 18px 36px -14px rgba(14, 83, 80, 0.18), 0 6px 16px -8px rgba(24, 36, 35, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+/* Tipografia com pesos bem definidos e leitura natural */
+.font-editorial {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Integração limpa da logo oficial sobre fundos claros */
+.brand-logo-blend {
+  mix-blend-mode: multiply;
+  filter: contrast(1.04);
+}
+
+/* Hero acolhedora e luminosa */
+.hero-editorial-bg {
+  background:
+    radial-gradient(circle at 86% 15%, rgba(196, 160, 97, 0.14) 0%, rgba(196, 160, 97, 0) 40%),
+    radial-gradient(circle at 12% 85%, rgba(14, 83, 80, 0.08) 0%, rgba(14, 83, 80, 0) 45%),
+    linear-gradient(180deg, #faf9f6 0%, #ffffff 62%, #eef5f3 100%);
+}
+
+/* ==========================================================================
+   1. CABEÇALHO INTELIGENTE (Blurry Header)
+   ========================================================================== */
+.site-header {
+  background-color: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.site-header .header-inner {
+  transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 28px -18px rgba(14, 83, 80, 0.24);
+  border-color: rgba(215, 229, 225, 0.95);
+}
+
+.site-header.is-scrolled .header-inner {
+  height: 4.5rem;
+}
+
+/* ==========================================================================
+   2. MICRO-INTERAÇÕES LEVES (Botões, CTAs e Cards)
+   ========================================================================== */
+.btn-tactile {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    filter 0.25s ease;
+  will-change: transform;
+}
+
+.btn-tactile:active {
+  transform: scale(0.97) !important;
+}
+
+.btn-primary-clinic {
+  background: linear-gradient(135deg, #0e5350 0%, #0a3f3d 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 24px -12px rgba(14, 83, 80, 0.52);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    filter 0.25s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .btn-primary-clinic:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px -12px rgba(14, 83, 80, 0.65);
+    filter: brightness(1.06);
+  }
+}
+
+.btn-primary-clinic:active {
+  transform: scale(0.97) !important;
+  box-shadow: 0 6px 14px -8px rgba(14, 83, 80, 0.45);
+}
+
+.btn-gold-clinic {
+  background: linear-gradient(135deg, #c4a061 0%, #a98548 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 24px -12px rgba(196, 160, 97, 0.56);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    filter 0.25s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .btn-gold-clinic:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px -12px rgba(196, 160, 97, 0.7);
+    filter: brightness(1.04);
+  }
+}
+
+.btn-gold-clinic:active {
+  transform: scale(0.97) !important;
+  box-shadow: 0 6px 14px -8px rgba(196, 160, 97, 0.48);
+}
+
+/* Cards clicáveis com elevação sutil no hover/foco */
+.clinic-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(215, 229, 225, 0.88);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  will-change: transform;
+}
+
+.clinic-card:hover,
+.clinic-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+  border-color: rgba(196, 160, 97, 0.55);
+}
+
+.clinic-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Seta deslizante suave em botões de ação */
+.arrow-slide {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .arrow-slide,
+.group:focus-visible .arrow-slide {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   3. MENU MOBILE PREMIUM (Drawer lateral estilo App + Hambúrguer animado)
+   ========================================================================== */
+.hamburger-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.hamburger-btn:active {
+  transform: scale(0.95);
+}
+
+.hamburger-line {
+  width: 20px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-ink);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    background-color 0.25s ease;
+  transform-origin: center;
+}
+
+.hamburger-btn.is-open .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+  background-color: var(--color-primary);
+}
+
+.hamburger-btn.is-open .hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.hamburger-btn.is-open .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+  background-color: var(--color-primary);
+}
+
+.mobile-drawer-overlay {
+  opacity: 0;
+  pointer-events: none;
+  background-color: rgba(24, 36, 35, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: opacity 0.3s ease;
+}
+
+.mobile-drawer-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer-panel {
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.mobile-drawer-panel.is-open {
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   4. MICRO-ELEMENTOS VISUAIS E ACABAMENTO
+   ========================================================================== */
+.gold-divider {
+  position: relative;
+  width: 3.5rem;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #c4a061 0%, #e5cfa7 100%);
+}
+
+.gold-divider::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: #c4a061;
+  opacity: 0.75;
+}
+
+/* Molduras fotográficas suaves */
+.photo-frame {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  border: 1px solid rgba(196, 160, 97, 0.3);
+  background-color: #101717;
+}
+
+/* Comparador Interativo Antes & Depois */
+.ba-container {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(196, 160, 97, 0.35);
+  box-shadow: var(--shadow-elevated);
+  background-color: #0e1414;
+}
+
+.ba-after-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 0 0 50%);
+}
+
+.ba-divider-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #0e5350;
+  border: 2px solid #c4a061;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ba-range-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 20;
+}
+
+/* Google Maps com filtro limpo */
+.clinic-map-iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+  filter: saturate(0.84) contrast(1.03) brightness(0.99);
+  transition: filter 0.35s ease;
+}
+
+.clinic-map-iframe:hover {
+  filter: saturate(1) contrast(1.02) brightness(1);
+}
+
+/* Galeria com zoom suave */
+.gallery-item {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.gallery-item:active {
+  transform: scale(0.98);
+}
+
+.gallery-item img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .gallery-item:hover img {
+    transform: scale(1.05);
+  }
+}
+
+/* ==========================================================================
+   5. ANIMAÇÕES DE SCROLL SUAVES (.reveal + Cascata orgânica)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.07s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.14s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.21s;
+}
+
+.reveal-delay-4 {
+  transition-delay: 0.28s;
+}
+
+.reveal-delay-5 {
+  transition-delay: 0.35s;
+}
+
+/* Lightbox modal */
+.lightbox-backdrop {
+  background: rgba(14, 24, 24, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Botão flutuante WhatsApp */
+.whatsapp-float {
+  box-shadow: 0 14px 28px -10px rgba(14, 83, 80, 0.55);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+@media (hover: hover) {
+  .whatsapp-float:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 18px 34px -10px rgba(14, 83, 80, 0.68);
+  }
+}
+
+.whatsapp-float:active {
+  transform: scale(0.95) !important;
+}
+
+/* Inputs acessíveis */
+.clinic-input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.clinic-input:focus {
+  outline: none;
+  border-color: #0e5350;
+  box-shadow: 0 0 0 4px rgba(14, 83, 80, 0.12);
+  background-color: #ffffff;
+}
+
+/* Respeito a preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .clinic-card,
+  .gallery-item,
+  .gallery-item img,
+  .btn-primary-clinic,
+  .btn-gold-clinic,
+  .btn-tactile,
+  .mobile-drawer-panel,
+  .mobile-drawer-overlay,
+  .hamburger-line {
+    transition: none;
+  }
+}
