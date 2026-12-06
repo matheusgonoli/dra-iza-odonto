@@ -1,27 +1,27 @@
 /* ==========================================================================
-   Odontologia Dra. Iza Rodriguez — Camada Interativa Leve & Mobile-First
-   Paleta fiel à logo oficial e aos tons reais da clínica:
-   - Petróleo Esmeralda: #0E5350 / #0A3F3D
-   - Sálvia Acolhedor: #EEF5F3 / #D7E5E1
-   - Dourado Champanhe: #C4A061 / #A68244
-   - Off-White Quente: #FAF9F6 / #FFFFFF
-   - Texto Escuro: #182423 / #4A5B59
+   Odontologia Dra. Iza Rodriguez — Estética Editorial de Clínica Boutique
+   Paleta Quente & Acolhedora:
+   - Creme / Off-White Principal: #FAF8F5
+   - Branco Puro: #FFFFFF
+   - Bege Areia: #F3EFEA
+   - Verde-Esmeralda Clínico Profundo: #0F5C54 / #0B4640
+   - Dourado Champanhe Suave: #C59D5F
+   - Texto Escuro Quente: #1F2927 / #57534E
    ========================================================================== */
 
 :root {
-  --color-bg: #ffffff;
-  --color-warm: #faf9f6;
-  --color-sage: #eef5f3;
-  --color-sage-border: #d7e5e1;
-  --color-primary: #0e5350;
-  --color-primary-dark: #0a3f3d;
-  --color-gold: #c4a061;
-  --color-gold-dark: #a68244;
-  --color-gold-soft: #f9f3e7;
-  --color-ink: #182423;
-  --color-muted: #4a5b59;
-  --shadow-soft: 0 8px 24px -12px rgba(14, 83, 80, 0.11), 0 2px 8px -4px rgba(24, 36, 35, 0.05);
-  --shadow-elevated: 0 18px 36px -14px rgba(14, 83, 80, 0.18), 0 6px 16px -8px rgba(24, 36, 35, 0.08);
+  --color-cream: #faf8f5;
+  --color-white: #ffffff;
+  --color-sand: #f3efea;
+  --color-sand-border: #e7dfd3;
+  --color-primary: #0f5c54;
+  --color-primary-dark: #0b4640;
+  --color-gold: #c59d5f;
+  --color-gold-dark: #a68147;
+  --color-ink: #1f2927;
+  --color-muted: #57534e;
+  --shadow-boutique: 0 12px 32px -16px rgba(28, 25, 23, 0.08), 0 2px 8px -2px rgba(28, 25, 23, 0.04);
+  --shadow-boutique-hover: 0 20px 42px -16px rgba(15, 92, 84, 0.14), 0 6px 16px -6px rgba(28, 25, 23, 0.06);
 }
 
 html {
@@ -30,25 +30,33 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--color-ink);
-  background-color: var(--color-bg);
+  background-color: var(--color-cream);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
-/* Tipografia com pesos bem definidos e leitura natural */
+/* Tipografia Editorial de Alto Padrão */
+h1,
+h2,
 .font-editorial {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  letter-spacing: -0.025em;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+.font-editorial em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-primary);
 }
 
 .font-display {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 /* Integração limpa da logo oficial sobre fundos claros */
@@ -57,19 +65,17 @@ body {
   filter: contrast(1.04);
 }
 
-/* Hero acolhedora e luminosa */
-.hero-editorial-bg {
+/* Hero quente, luminosa e acolhedora */
+.hero-boutique-bg {
   background:
-    radial-gradient(circle at 86% 15%, rgba(196, 160, 97, 0.14) 0%, rgba(196, 160, 97, 0) 40%),
-    radial-gradient(circle at 12% 85%, rgba(14, 83, 80, 0.08) 0%, rgba(14, 83, 80, 0) 45%),
-    linear-gradient(180deg, #faf9f6 0%, #ffffff 62%, #eef5f3 100%);
+    radial-gradient(circle at 86% 16%, rgba(197, 157, 95, 0.13) 0%, rgba(197, 157, 95, 0) 42%),
+    radial-gradient(circle at 12% 84%, rgba(15, 92, 84, 0.06) 0%, rgba(15, 92, 84, 0) 46%),
+    linear-gradient(180deg, #faf8f5 0%, #ffffff 100%);
 }
 
-/* ==========================================================================
-   1. CABEÇALHO INTELIGENTE (Blurry Header)
-   ========================================================================== */
+/* Cabeçalho Inteligente (Blurry Header) */
 .site-header {
-  background-color: rgba(255, 255, 255, 0.84);
+  background-color: rgba(250, 248, 245, 0.86);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
@@ -80,9 +86,9 @@ body {
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 10px 28px -18px rgba(14, 83, 80, 0.24);
-  border-color: rgba(215, 229, 225, 0.95);
+  background-color: rgba(255, 255, 255, 0.93);
+  box-shadow: 0 10px 28px -18px rgba(28, 25, 23, 0.14);
+  border-color: rgba(231, 223, 211, 0.85);
 }
 
 .site-header.is-scrolled .header-inner {
@@ -90,7 +96,7 @@ body {
 }
 
 /* ==========================================================================
-   2. MICRO-INTERAÇÕES LEVES (Botões, CTAs e Cards)
+   MICRO-INTERAÇÕES LEVES (Botões, CTAs e Cards Boutique)
    ========================================================================== */
 .btn-tactile {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
@@ -107,9 +113,9 @@ body {
 }
 
 .btn-primary-clinic {
-  background: linear-gradient(135deg, #0e5350 0%, #0a3f3d 100%);
+  background: linear-gradient(135deg, #0f5c54 0%, #0b4640 100%);
   color: #ffffff;
-  box-shadow: 0 12px 24px -12px rgba(14, 83, 80, 0.52);
+  box-shadow: 0 12px 24px -12px rgba(15, 92, 84, 0.45);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.3s ease,
     filter 0.25s ease;
@@ -119,20 +125,19 @@ body {
 @media (hover: hover) {
   .btn-primary-clinic:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 30px -12px rgba(14, 83, 80, 0.65);
-    filter: brightness(1.06);
+    box-shadow: 0 16px 30px -12px rgba(15, 92, 84, 0.58);
+    filter: brightness(1.05);
   }
 }
 
 .btn-primary-clinic:active {
   transform: scale(0.97) !important;
-  box-shadow: 0 6px 14px -8px rgba(14, 83, 80, 0.45);
 }
 
 .btn-gold-clinic {
-  background: linear-gradient(135deg, #c4a061 0%, #a98548 100%);
+  background: linear-gradient(135deg, #c59d5f 0%, #ad8548 100%);
   color: #ffffff;
-  box-shadow: 0 12px 24px -12px rgba(196, 160, 97, 0.56);
+  box-shadow: 0 12px 24px -12px rgba(197, 157, 95, 0.48);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.3s ease,
     filter 0.25s ease;
@@ -142,21 +147,20 @@ body {
 @media (hover: hover) {
   .btn-gold-clinic:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 30px -12px rgba(196, 160, 97, 0.7);
+    box-shadow: 0 16px 30px -12px rgba(197, 157, 95, 0.62);
     filter: brightness(1.04);
   }
 }
 
 .btn-gold-clinic:active {
   transform: scale(0.97) !important;
-  box-shadow: 0 6px 14px -8px rgba(196, 160, 97, 0.48);
 }
 
-/* Cards clicáveis com elevação sutil no hover/foco */
+/* Cards leves com fundo branco puro e borda quase imperceptível */
 .clinic-card {
   background-color: #ffffff;
-  border: 1px solid rgba(215, 229, 225, 0.88);
-  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(231, 229, 228, 0.72);
+  box-shadow: var(--shadow-boutique);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.3s ease,
     border-color 0.3s ease;
@@ -166,15 +170,14 @@ body {
 .clinic-card:hover,
 .clinic-card:focus-within {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-elevated);
-  border-color: rgba(196, 160, 97, 0.55);
+  box-shadow: var(--shadow-boutique-hover);
+  border-color: rgba(197, 157, 95, 0.45);
 }
 
 .clinic-card:active {
   transform: translateY(-1px) scale(0.99);
 }
 
-/* Seta deslizante suave em botões de ação */
 .arrow-slide {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -185,7 +188,7 @@ body {
 }
 
 /* ==========================================================================
-   3. MENU MOBILE PREMIUM (Drawer lateral estilo App + Hambúrguer animado)
+   MENU MOBILE PREMIUM (Drawer lateral estilo App + Hambúrguer animado)
    ========================================================================== */
 .hamburger-btn {
   width: 44px;
@@ -204,7 +207,7 @@ body {
 
 .hamburger-line {
   width: 20px;
-  height: 2px;
+  height: 1.8px;
   border-radius: 9999px;
   background-color: var(--color-ink);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
@@ -214,7 +217,7 @@ body {
 }
 
 .hamburger-btn.is-open .hamburger-line:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(6.8px) rotate(45deg);
   background-color: var(--color-primary);
 }
 
@@ -224,14 +227,14 @@ body {
 }
 
 .hamburger-btn.is-open .hamburger-line:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-6.8px) rotate(-45deg);
   background-color: var(--color-primary);
 }
 
 .mobile-drawer-overlay {
   opacity: 0;
   pointer-events: none;
-  background-color: rgba(24, 36, 35, 0.42);
+  background-color: rgba(28, 25, 23, 0.38);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   transition: opacity 0.3s ease;
@@ -253,37 +256,32 @@ body {
 }
 
 /* ==========================================================================
-   4. MICRO-ELEMENTOS VISUAIS E ACABAMENTO
+   LINHA DIVISÓRIA DOURADA SUTIL (40px x 1.5px) & MOLDURAS ORGÂNICAS
    ========================================================================== */
 .gold-divider {
+  display: inline-block;
+  width: 40px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background-color: var(--color-gold);
+}
+
+.photo-arch {
   position: relative;
-  width: 3.5rem;
-  height: 2.5px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #c4a061 0%, #e5cfa7 100%);
+  border-radius: 120px 120px 1.5rem 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(231, 223, 211, 0.9);
+  box-shadow: 0 20px 44px -18px rgba(28, 25, 23, 0.14);
+  background-color: #f3efea;
 }
 
-.gold-divider::after {
-  content: '';
-  position: absolute;
-  right: -8px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 4px;
-  border-radius: 9999px;
-  background-color: #c4a061;
-  opacity: 0.75;
-}
-
-/* Molduras fotográficas suaves */
-.photo-frame {
+.photo-organic {
   position: relative;
   border-radius: 1.5rem;
   overflow: hidden;
-  box-shadow: var(--shadow-elevated);
-  border: 1px solid rgba(196, 160, 97, 0.3);
-  background-color: #101717;
+  border: 1px solid rgba(231, 223, 211, 0.9);
+  box-shadow: 0 18px 40px -18px rgba(28, 25, 23, 0.12);
+  background-color: #f3efea;
 }
 
 /* Comparador Interativo Antes & Depois */
@@ -293,9 +291,9 @@ body {
   user-select: none;
   touch-action: pan-y;
   border-radius: 1.5rem;
-  border: 1px solid rgba(196, 160, 97, 0.35);
-  box-shadow: var(--shadow-elevated);
-  background-color: #0e1414;
+  border: 1px solid rgba(231, 223, 211, 0.95);
+  box-shadow: 0 20px 44px -18px rgba(28, 25, 23, 0.14);
+  background-color: #1c1917;
 }
 
 .ba-after-wrapper {
@@ -312,7 +310,7 @@ body {
   left: 50%;
   width: 2px;
   background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
   pointer-events: none;
   transform: translateX(-50%);
 }
@@ -326,9 +324,9 @@ body {
   height: 44px;
   border-radius: 9999px;
   background: #ffffff;
-  color: #0e5350;
-  border: 2px solid #c4a061;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+  color: #0f5c54;
+  border: 1.5px solid #c59d5f;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -352,12 +350,12 @@ body {
   height: 100%;
   min-height: 360px;
   border: 0;
-  filter: saturate(0.84) contrast(1.03) brightness(0.99);
+  filter: saturate(0.8) contrast(1.02) brightness(0.99);
   transition: filter 0.35s ease;
 }
 
 .clinic-map-iframe:hover {
-  filter: saturate(1) contrast(1.02) brightness(1);
+  filter: saturate(0.98) contrast(1.02) brightness(1);
 }
 
 /* Galeria com zoom suave */
@@ -380,14 +378,19 @@ body {
 }
 
 /* ==========================================================================
-   5. ANIMAÇÕES DE SCROLL SUAVES (.reveal + Cascata orgânica)
+   ANIMAÇÕES .reveal PROGRESSIVAS (Visível por padrão; anima suavemente via JS)
    ========================================================================== */
 .reveal {
-  opacity: 0;
-  transform: translateY(15px);
+  opacity: 1;
+  transform: translateY(0);
   transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
+}
+
+.reveal.reveal-pending {
+  opacity: 0;
+  transform: translateY(14px);
 }
 
 .reveal.is-visible {
@@ -396,42 +399,42 @@ body {
 }
 
 .reveal-delay-1 {
-  transition-delay: 0.07s;
+  transition-delay: 0.06s;
 }
 
 .reveal-delay-2 {
-  transition-delay: 0.14s;
+  transition-delay: 0.12s;
 }
 
 .reveal-delay-3 {
-  transition-delay: 0.21s;
+  transition-delay: 0.18s;
 }
 
 .reveal-delay-4 {
-  transition-delay: 0.28s;
+  transition-delay: 0.24s;
 }
 
 .reveal-delay-5 {
-  transition-delay: 0.35s;
+  transition-delay: 0.3s;
 }
 
 /* Lightbox modal */
 .lightbox-backdrop {
-  background: rgba(14, 24, 24, 0.9);
+  background: rgba(24, 22, 20, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 /* Botão flutuante WhatsApp */
 .whatsapp-float {
-  box-shadow: 0 14px 28px -10px rgba(14, 83, 80, 0.55);
+  box-shadow: 0 14px 28px -10px rgba(15, 92, 84, 0.48);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 
 @media (hover: hover) {
   .whatsapp-float:hover {
     transform: translateY(-3px) scale(1.04);
-    box-shadow: 0 18px 34px -10px rgba(14, 83, 80, 0.68);
+    box-shadow: 0 18px 34px -10px rgba(15, 92, 84, 0.6);
   }
 }
 
@@ -439,25 +442,26 @@ body {
   transform: scale(0.95) !important;
 }
 
-/* Inputs acessíveis */
+/* Inputs acolhedores */
 .clinic-input {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .clinic-input:focus {
   outline: none;
-  border-color: #0e5350;
-  box-shadow: 0 0 0 4px rgba(14, 83, 80, 0.12);
+  border-color: #0f5c54;
+  box-shadow: 0 0 0 4px rgba(15, 92, 84, 0.1);
   background-color: #ffffff;
 }
 
-/* Respeito a preferência de movimento reduzido */
+/* Respeito a movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .reveal {
+  .reveal,
+  .reveal.reveal-pending {
     opacity: 1;
     transform: none;
     transition: none;

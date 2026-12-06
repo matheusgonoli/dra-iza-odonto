@@ -118,10 +118,10 @@
             <article class="clinic-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal ${delayClass}">
               <div>
                 <div class="flex items-center justify-between gap-3 mb-5">
-                  <div class="w-12 h-12 rounded-2xl bg-clinic-sage text-clinic-primary border border-clinic-sageBorder flex items-center justify-center">
+                  <div class="w-12 h-12 rounded-2xl bg-clinic-sand text-clinic-primary border border-clinic-sandBorder/70 flex items-center justify-center">
                     ${getTreatmentIcon(item.icon)}
                   </div>
-                  <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-clinic-goldSoft text-clinic-goldDark border border-clinic-gold/30">
+                  <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-clinic-cream text-clinic-goldDark border border-clinic-sandBorder">
                     ${item.shortTag}
                   </span>
                 </div>
@@ -134,7 +134,7 @@
                   ${item.description}
                 </p>
 
-                <ul class="mt-5 space-y-2 border-t border-clinic-sageBorder/60 pt-4">
+                <ul class="mt-5 space-y-2 border-t border-stone-200/70 pt-4">
                   ${highlightsHtml}
                 </ul>
               </div>
@@ -144,7 +144,7 @@
                   href="${waUrl}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-clinic-primary bg-clinic-sage hover:bg-clinic-primary hover:text-white border border-clinic-sageBorder hover:border-clinic-primary btn-tactile"
+                  class="group w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-clinic-primary bg-clinic-sand hover:bg-clinic-primary hover:text-white border border-clinic-sandBorder hover:border-clinic-primary btn-tactile"
                 >
                   <span>Agendar este tratamento</span>
                   <svg class="w-4 h-4 arrow-slide" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -181,7 +181,7 @@
           <button
             type="button"
             data-gallery-index="${index}"
-            class="gallery-item group text-left rounded-3xl overflow-hidden bg-clinic-ink border border-clinic-sageBorder shadow-md hover:shadow-xl transition-shadow focus:outline-none focus:ring-2 focus:ring-clinic-primary reveal ${delayClass}"
+            class="gallery-item group text-left rounded-3xl overflow-hidden bg-clinic-ink border border-stone-200/70 shadow-xl shadow-stone-900/5 hover:shadow-2xl transition-shadow focus:outline-none focus:ring-2 focus:ring-clinic-primary reveal ${delayClass}"
             aria-label="Ampliar foto: ${photo.title}"
           >
             <div class="relative aspect-[4/5] overflow-hidden">
@@ -236,7 +236,7 @@
                 "${item.quote}"
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-clinic-sageBorder/60">
+            <div class="mt-6 pt-4 border-t border-stone-200/70">
               <p class="font-display font-bold text-sm text-clinic-ink">${item.name}</p>
               <p class="text-xs text-clinic-muted mt-0.5">${item.treatment} • ${item.location}</p>
             </div>
@@ -451,33 +451,70 @@
   }
 
   /**
-   * Animações suaves de entrada (.reveal) ao rolar a página.
+   * Animações suaves de entrada (.reveal) como aprimoramento progressivo:
+   * todos os cards dinâmicos já são renderizados imediatamente no DOMContentLoaded
+   * e nunca ficam travados invisíveis no mobile.
    */
   function initScrollReveal() {
-    const revealElements = document.querySelectorAll(".reveal");
+    const revealElements = Array.from(document.querySelectorAll(".reveal"));
     if (!revealElements.length) return;
 
-    if (!("IntersectionObserver" in window)) {
-      revealElements.forEach((el) => el.classList.add("is-visible"));
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      revealElements.forEach((el) => {
+        el.classList.remove("reveal-pending");
+        el.classList.add("is-visible");
+      });
       return;
     }
+
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
 
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            entry.target.classList.remove("reveal-pending");
             entry.target.classList.add("is-visible");
             obs.unobserve(entry.target);
           }
         });
       },
       {
-        threshold: 0.08,
-        rootMargin: "0px 0px -24px 0px",
+        threshold: 0.01,
+        rootMargin: "0px 0px 80px 0px",
       }
     );
 
-    revealElements.forEach((el) => observer.observe(el));
+    revealElements.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      // Se o elemento já está visível (ou acima da viewport), exibe imediatamente
+      if (rect.top < viewportHeight + 60) {
+        el.classList.remove("reveal-pending");
+        el.classList.add("is-visible");
+      } else {
+        el.classList.add("reveal-pending");
+        observer.observe(el);
+      }
+    });
+
+    // Segurança extra para mobile: garante que nenhum elemento fique oculto caso o scroll ocorra muito rápido
+    window.addEventListener(
+      "scroll",
+      () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        document.querySelectorAll(".reveal.reveal-pending").forEach((el) => {
+          if (el.getBoundingClientRect().top < vh + 120) {
+            el.classList.remove("reveal-pending");
+            el.classList.add("is-visible");
+            observer.unobserve(el);
+          }
+        });
+      },
+      { passive: true }
+    );
   }
 
   document.addEventListener("DOMContentLoaded", () => {
